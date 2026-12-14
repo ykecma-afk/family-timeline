@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Family Timeline Map / 家庭時間地圖</title>
+<style>
+:root{--navy:#13294B;--navy2:#1d3a66;--teal:#0E8C8A;--tealL:#7FD6D0;--tealBg:#E3F3F2;--bg:#F4F8FB;--card:#fff;--muted:#5b6b82;--line:#dbe5ee;--warn:#c2410c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Hiragino Sans CNS","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC","Noto Sans",sans-serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px calc(32px + env(safe-area-inset-bottom))}
+.zh{display:block;font-size:.82em;font-weight:500;color:var(--muted);margin-top:1px}
+header{padding:8px 2px 6px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:5px 12px;border-radius:999px}
+.badge.hide{display:none}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.1;margin:12px 0 4px;letter-spacing:-.01em}
+h1 .zh{color:var(--teal);font-size:.55em;font-weight:700;margin-top:6px}
+.lead{color:var(--muted);margin:10px 0 0;font-size:15px}
+.lead .zh{font-size:.9em}
+.privacy{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13px;color:var(--navy);background:var(--tealBg);border-radius:12px;padding:9px 12px}
+.privacy .zh{color:#3b5a63}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(19,41,75,.06),0 4px 14px rgba(19,41,75,.05)}
+h2{font-size:18px;margin:0 0 12px;line-height:1.2}
+h2 .zh{color:var(--teal);font-weight:700;font-size:.8em}
+.step{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;font-weight:700;padding:2px 7px;margin-bottom:6px;letter-spacing:.05em}
+label.f{display:block;font-size:14px;font-weight:700}
+label.f .zh{font-weight:500}
+input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:5px;min-height:46px;-moz-appearance:textfield}
+input:focus{outline:3px solid rgba(14,140,138,.3);border-color:var(--teal)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+.sub{font-size:13px;font-weight:700;color:var(--teal);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.sub .zh{text-transform:none;letter-spacing:0;display:inline;margin-left:6px;font-size:1em}
+.kid{display:grid;grid-template-columns:1fr 92px 46px;gap:10px;align-items:end;margin-bottom:10px;padding:10px;background:var(--bg);border-radius:12px}
+.kid label.f{font-size:12px}
+.kid input{margin-top:3px}
+.rm{height:46px;border:1.5px solid var(--line);background:#fff;border-radius:10px;color:var(--warn);font-size:22px;line-height:1;cursor:pointer}
+.rm:hover{background:#fff5f0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.b{font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:10px 16px;min-height:48px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--teal);text-align:left}
+button.b.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.b .zh{color:inherit;opacity:.85;font-weight:500}
+button.b:focus-visible,.rm:focus-visible{outline:3px solid rgba(14,140,138,.45);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:18px 16px;margin:14px 0}
+.hero .k{color:var(--tealL);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero .big{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.15;margin:6px 0 2px}
+.hero .big b{color:var(--tealL)}
+.hero .bigzh{font-size:clamp(16px,4.5vw,20px);font-weight:700;color:#cfe9ec}
+.why{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.why li{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 11px;font-size:13px}
+.hero .note{margin:12px 0 0;font-size:13px;color:#cfe0f0}
+.empty{color:var(--muted);text-align:center;padding:18px 6px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:16px;padding-top:4px}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar i{display:block;background:rgba(255,255,255,.28);border-radius:3px 3px 0 0;min-height:3px}
+.bar.w i{background:var(--tealL)}
+.axis{display:flex;gap:3px;font-size:10px;color:#a9c0d8;margin-top:4px}
+.axis span{flex:1;text-align:center;min-width:0;overflow:visible;white-space:nowrap}
+.axis span:nth-child(even){visibility:hidden}
+@media(min-width:560px){.axis span:nth-child(even){visibility:visible}}
+.q{counter-reset:q;list-style:none;margin:0;padding:0}
+.q li{counter-increment:q;position:relative;padding:12px 12px 12px 48px;background:var(--bg);border-radius:12px;margin-bottom:10px;font-weight:600;font-size:15.5px}
+.q li:before{content:counter(q);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:14px}
+.q li .zh{font-weight:500;font-size:.9em}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:72px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .y{font-weight:800;font-size:22px;color:var(--teal);line-height:1}
+.row .y small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.row.w{background:var(--navy);border-color:var(--navy);color:#fff}
+.row.w .y{color:var(--tealL)}
+.row.w .y small{color:#b6cde4}
+.row.w .zh{color:#c3d8ea}
+.ev{margin:0 0 8px;padding:0;list-style:none}
+.ev li{font-weight:700;font-size:15px;margin-bottom:3px}
+.ev li.none{font-weight:500;color:var(--muted);font-size:13px}
+.row.w .ev li.none{color:#9db6d0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips{grid-column:1/-1}.chip{white-space:nowrap;display:inline-flex;align-items:baseline;gap:5px;background:var(--bg);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--navy)}
+.chip small{font-size:11px;color:var(--muted)}
+.chip b{font-size:15px}
+.chip.h{background:var(--tealBg);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.row.w .chip{background:rgba(255,255,255,.1);color:#fff}
+.row.w .chip small{color:#b6cde4}
+.row.w .chip.h{background:rgba(127,214,208,.22);box-shadow:inset 0 0 0 1.5px var(--tealL)}
+@media(min-width:700px){.chips{grid-column:auto}.row{grid-template-columns:96px minmax(180px,1fr) 1.4fr;align-items:center}.row .y{font-size:26px}.ev{margin:0}}
+.rule p{margin:0 0 8px;font-size:14px}
+.rule ul{margin:6px 0 10px;padding-left:20px;font-size:14px}
+.rule .zh{font-size:.92em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 10px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.legend .a:before{background:var(--navy)}.legend .b:before{background:var(--tealBg);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.stick{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-radius:0 0 12px 12px;padding:8px 14px;margin:0 -14px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:baseline;box-shadow:0 4px 12px rgba(19,41,75,.25)}.stick[hidden]{display:none}.stick b{color:var(--tealL);font-size:16px;white-space:nowrap}.stick span{font-weight:500;font-size:12px;color:#cfe0f0}
+footer{text-align:center;color:var(--navy);padding:6px 10px 0}
+footer p{margin:0 0 10px;font-size:15px;font-weight:600}
+footer .fine{font-size:12px;color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stick" id="stick" hidden aria-hidden="true"><span>Most crowded 最擠的年份</span><b id="stickY"></b></div>
+<header>
+  <span class="badge" id="exBadge">EXAMPLE 示範 — fictional family 虛構家庭</span>
+  <h1>Family Timeline Map<span class="zh">家庭時間地圖</span></h1>
+  <p class="lead">Type in your family's ages and see which years of the next 20 are the most crowded.<span class="zh">輸入家人的年齡，馬上看到未來 20 年哪幾年最擠。</span></p>
+  <div class="privacy"><span aria-hidden="true">🔒</span><div>Everything stays on your phone. Nothing is saved or sent.<span class="zh">所有資料只留在你的手機上，不會被儲存或傳送。</span></div></div>
+</header>
+
+<section class="card" id="inputs" aria-label="Your family">
+  <h2>Your family<span class="zh">你的家庭</span></h2>
+  <div class="grid3">
+    <label class="f" for="year">Current year<span class="zh">現在是哪一年</span><input id="year" type="number" inputmode="numeric" min="2000" max="2100"></label>
+    <label class="f" for="me">Your age<span class="zh">你的年齡</span><input id="me" type="number" inputmode="numeric" min="0" max="110" placeholder="e.g. 40"></label>
+    <label class="f" for="sp">Spouse age (optional)<span class="zh">配偶年齡（選填）</span><input id="sp" type="number" inputmode="numeric" min="0" max="110"></label>
+  </div>
+
+  <div class="sub">Children<span class="zh">孩子</span></div>
+  <div id="kids"></div>
+  <button class="b" id="addKid" type="button">+ Add a child<span class="zh">新增孩子</span></button>
+
+  <div class="sub">Parents (optional)<span class="zh">父母（選填）</span></div>
+  <div class="grid2">
+    <label class="f" for="dad">Dad's age<span class="zh">爸爸的年齡</span><input id="dad" type="number" inputmode="numeric" min="0" max="110"></label>
+    <label class="f" for="mum">Mum's age<span class="zh">媽媽的年齡</span><input id="mum" type="number" inputmode="numeric" min="0" max="110"></label>
+    <label class="f" for="sdad">Spouse's dad<span class="zh">配偶的爸爸</span><input id="sdad" type="number" inputmode="numeric" min="0" max="110"></label>
+    <label class="f" for="smum">Spouse's mum<span class="zh">配偶的媽媽</span><input id="smum" type="number" inputmode="numeric" min="0" max="110"></label>
+  </div>
+  <div class="btns">
+    <button class="b pri" id="clear" type="button">Clear / start my own<span class="zh">清除，輸入我自己的家庭</span></button>
+    <button class="b" id="example" type="button">Show the example again<span class="zh">重新顯示示範</span></button>
+  </div>
+</section>
+
+<div id="out"></div>
+
+<section class="card rule" aria-label="How the score works">
+  <h2>How we score each year<span class="zh">每一年怎麼算分</span></h2>
+  <p>Each year gets points for the heavy things happening at once:<span class="zh">每一年按同時發生的大事加分：</span></p>
+  <ul>
+    <li><b>+2</b> for each child aged 16, 17 or 18 (Form 4, SPM, university start)<span class="zh">每個 16、17、18 歲的孩子加 2 分（中四、SPM、上大學）</span></li>
+    <li><b>+1</b> for each parent aged 75 or older<span class="zh">每位 75 歲或以上的父母加 1 分</span></li>
+    <li><b>+1</b> for you, and +1 for your spouse, once aged 50 or older<span class="zh">你和配偶滿 50 歲後，各加 1 分</span></li>
+  </ul>
+  <p>The most crowded years are the 3 years in a row with the highest total (the earliest set if tied). Highlighted age boxes show what is adding points.<span class="zh">最擠的年份，是連續 3 年總分最高的那一段（同分取較早的）。有框的年齡就是加分的來源。</span></p>
+  <p class="fine" style="color:var(--muted);font-size:13px">A simple guide to start a conversation, not a prediction. Ages are by calendar year; school ages follow the usual Malaysian path (Primary 1 at 7, Form 1 at 13, SPM at 17, university at about 18, graduation at about 21) and can differ for your child. EPF: you can start withdrawing at 55.<span class="zh">這只是幫助你開始思考的簡單工具，不是預測。年齡按年份計算；學制按馬來西亞常見情況（7 歲上小一、13 歲上中一、17 歲考 SPM、約 18 歲上大學、約 21 歲畢業），你的孩子可能不同。EPF 滿 55 歲可開始提取。</span></p>
+</section>
+
+<footer>
+  <p>Want to talk through your map? Message the person who sent you this link.<span class="zh">想一起聊聊你的時間地圖？請直接聯絡傳這個連結給你的人。</span></p>
+  <div class="fine">Everything stays on your phone. Nothing is saved or sent. 所有資料只留在你的手機上，不會被儲存或傳送。</div>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var HORIZON=20;
+var $=function(id){return document.getElementById(id)};
+var out=$("out"), kidsEl=$("kids");
+var kids=[]; var kidSeq=0; var isExample=true;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v,min,max){ if(v===""||v==null) return null; var n=Math.floor(Number(v)); if(!isFinite(n)) return null; return Math.max(min,Math.min(max,n)); }
+var ZH={daughter:"女兒",son:"兒子","女兒":"女兒","兒子":"兒子"};
+function kidNames(k,i){ var n=(k.name||"").trim(); if(!n) return {en:"Child "+(i+1),zh:"孩子 "+(i+1)}; var z=ZH[n.toLowerCase()]; return {en:z&&/[a-z]/i.test(n)?n:n,zh:z||n}; }
+
+function addKid(name,age){ kids.push({id:++kidSeq,name:name||"",age:age==null?"":String(age)}); renderKids(); }
+function renderKids(){
+  kidsEl.innerHTML="";
+  kids.forEach(function(k,i){
+    var d=document.createElement("div"); d.className="kid";
+    d.innerHTML='<label class="f">Name / label (optional)<span class="zh">名字或稱呼（選填）</span><input type="text" maxlength="24" data-k="name" placeholder="Child '+(i+1)+'" autocomplete="off"></label>'+
+    '<label class="f">Age<span class="zh">年齡</span><input type="number" inputmode="numeric" min="0" max="40" data-k="age"></label>'+
+    '<button class="rm" type="button" aria-label="Remove child 移除孩子">×</button>';
+    var inputs=d.querySelectorAll("input"); inputs[0].value=k.name; inputs[1].value=k.age;
+    inputs[0].addEventListener("input",function(){k.name=this.value;touch();});
+    inputs[1].addEventListener("input",function(){k.age=this.value;touch();});
+    d.querySelector(".rm").addEventListener("click",function(){kids=kids.filter(function(x){return x!==k});renderKids();touch();});
+    kidsEl.appendChild(d);
+  });
+}
+function touch(){ isExample=false; $("exBadge").classList.add("hide"); render(); }
+
+function setForm(o){
+  $("year").value=o.year; $("me").value=o.me; $("sp").value=o.sp; $("dad").value=o.dad; $("mum").value=o.mum; $("sdad").value=o.sdad; $("smum").value=o.smum;
+  kids=[]; (o.kids||[]).forEach(function(k){kids.push({id:++kidSeq,name:k[0],age:String(k[1])})}); renderKids();
+}
+function loadExample(){ setForm({year:new Date().getFullYear(),me:40,sp:38,dad:68,mum:65,sdad:"",smum:"",kids:[["Daughter",6]]}); isExample=true; $("exBadge").classList.remove("hide"); render(); }
+function clearAll(){ setForm({year:new Date().getFullYear(),me:"",sp:"",dad:"",mum:"",sdad:"",smum:"",kids:[]}); isExample=false; $("exBadge").classList.add("hide"); render(); $("me").focus(); }
+
+function people(){
+  var P=[]; var me=num($("me").value,0,110), sp=num($("sp").value,0,110);
+  if(me!=null) P.push({t:"me",en:"You",zh:"你",age:me});
+  if(sp!=null) P.push({t:"sp",en:"Spouse",zh:"配偶",age:sp});
+  kids.forEach(function(k,i){var a=num(k.age,0,40); if(a!=null){var n=kidNames(k,i); P.push({t:"kid",en:n.en,zh:n.zh,age:a});}});
+  [["dad","Dad","爸爸"],["mum","Mum","媽媽"],["sdad","Spouse's dad","配偶的爸爸"],["smum","Spouse's mum","配偶的媽媽"]].forEach(function(d){
+    var a=num($(d[0]).value,0,110); if(a!=null) P.push({t:"par",en:d[1],zh:d[2],age:a});
+  });
+  return P;
+}
+var KID_EV={7:["Primary 1","上小一"],13:["Form 1","上中一"],16:["Form 4","中四"],17:["SPM","考 SPM"],18:["University starts","上大學"],21:["Graduates","畢業"]};
+var PAR_EV={70:1,75:1,80:1,85:1};
+function load(p){ // points this person adds at this age, with the stated rule
+  if(p.t==="kid") return (p.age>=16&&p.age<=18)?2:0;
+  if(p.t==="par") return p.age>=75?1:0;
+  return p.age>=50?1:0;
+}
+function build(P,y0){
+  var years=[];
+  for(var i=0;i<=HORIZON;i++){
+    var y=y0+i, row={year:y,i:i,ev:[],ages:[],score:0};
+    P.forEach(function(p){
+      var a=p.age+i, pts=load({t:p.t,age:a}); row.score+=pts;
+      row.ages.push({p:p,age:a,h:pts>0});
+      if(p.t==="kid"&&KID_EV[a]) row.ev.push({en:p.en+": "+KID_EV[a][0],zh:p.zh+"："+KID_EV[a][1]});
+      if((p.t==="me"||p.t==="sp")){
+        if(a===55) row.ev.push({en:p.en+" turn"+(p.t==="me"?"":"s")+" 55: EPF withdrawal possible",zh:p.zh+"滿 55 歲：可開始提取 EPF"});
+        if(a===60) row.ev.push({en:p.en+" turn"+(p.t==="me"?"":"s")+" 60",zh:p.zh+"滿 60 歲"});
+      }
+      if(p.t==="par"&&PAR_EV[a]) row.ev.push({en:p.en+" turns "+a,zh:p.zh+"滿 "+a+" 歲"});
+    });
+    years.push(row);
+  }
+  return years;
+}
+function bestWindow(years){
+  var best=null,len=3;
+  for(var s=0;s+len<=years.length;s++){
+    var sum=0; for(var j=0;j<len;j++) sum+=years[s+j].score;
+    if(!best||sum>best.sum) best={s:s,e:s+len-1,sum:sum};
+  }
+  return best;
+}
+function rangeOf(years,s,e,p){ var a=years[s].ages.filter(function(x){return x.p===p})[0].age,b=years[e].ages.filter(function(x){return x.p===p})[0].age; return a===b?""+a:a+"–"+b; }
+function join(a){return a.length<3?a.join(" & "):a.slice(0,-1).join(", ")+" & "+a.slice(-1)}
+function joinZ(a){return a.join("、")}
+
+function questions(P,years,W,y0){
+  var a=years[W.s].year,b=years[W.e].year,Q=[];
+  function join(a){return a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a.slice(-1)}
+  var kidsP=P.filter(function(p){return p.t==="kid"});
+  // Q1 university money
+  var inW=kidsP.filter(function(p){for(var i=W.s;i<=W.e;i++){var g=p.age+i; if(g>=16&&g<=18)return true} return false});
+  var pick=inW.length?inW:kidsP.filter(function(p){var uy=y0+(18-p.age);return uy>=y0&&uy<=y0+HORIZON}).slice(0,1);
+  if(pick.length){
+    var ys=pick.map(function(p){return y0+Math.max(0,18-p.age)});
+    var when=pick.length===1?"(from "+ys[0]+")":"";
+    var whenZ=pick.length===1?"（"+ys[0]+" 年起）":"";
+    Q.push({en:"Where will the money for "+join(pick.map(function(p){return p.en}))+"'s university years "+when+" come from?",
+            zh:joinZ(pick.map(function(p){return p.zh}))+"上大學的費用"+whenZ+"，從哪裡來？"});
+  } else {
+    Q.push({en:"What big costs could land in "+a+"–"+b+" (education, health, family), and where would that money come from?",zh:"在 "+a+"–"+b+" 年，可能有哪些大開銷（教育、醫療、家庭）？這筆錢從哪裡來？"});
+  }
+  // Q2 parents
+  var par=P.filter(function(p){return p.t==="par"});
+  var old=par.filter(function(p){return p.age+W.e>=75});
+  if(!old.length&&par.length) old=[par.slice().sort(function(x,y){return y.age-x.age})[0]];
+  if(old.length){
+    Q.push({en:"By "+b+", "+join(old.map(function(p){return p.en+" will be "+(p.age+W.e)}))+". Who looks after them, and how will you and your siblings share the cost?",
+            zh:b+" 年時，"+joinZ(old.map(function(p){return p.zh+"將 "+(p.age+W.e)+" 歲"}))+"。誰來照顧他們？你和兄弟姊妹如何分擔費用？"});
+  } else {
+    Q.push({en:"If a parent or relative needed care by "+b+", who would look after them, and how would the cost be shared?",zh:"如果到了 "+b+" 年，有長輩需要人照顧，誰來照顧？費用怎麼分擔？"});
+  }
+  // Q3 business slows
+  var me=P.filter(function(p){return p.t==="me"})[0];
+  var age=me?" You will be "+rangeOf(years,W.s,W.e,me)+".":"";
+  var ageZ=me?"那時你 "+rangeOf(years,W.s,W.e,me)+" 歲。":"";
+  Q.push({en:"If business slowed down in "+a+"–"+b+", how many months could your household carry on as normal?"+age,
+          zh:"如果 "+a+"–"+b+" 年生意放慢，你的家可以照常運作幾個月？"+ageZ});
+  return Q;
+}
+
+function render(){
+  var y0=num($("year").value,2000,2100); if(y0==null) y0=new Date().getFullYear();
+  var P=people();
+  if(!P.length){ $("stick").hidden=true; out.innerHTML='<div class="card empty">Enter your age above to see your map.<span class="zh">請先在上面輸入你的年齡，就會看到你的時間地圖。</span></div>'; return; }
+  var years=build(P,y0), W=bestWindow(years), html="";
+  var hasWin=W&&W.sum>0, a=years[W.s].year, b=years[W.e].year;
+  // hero
+  html+='<section class="hero" aria-live="polite"><div class="k">Your result 你的結果</div>';
+  if(hasWin){
+    var why=[];
+    P.forEach(function(p){
+      var inRange=false,txt="";
+      if(p.t==="kid"){var evs=[];for(var i=W.s;i<=W.e;i++){var g=p.age+i;if(g>=16&&g<=18)evs.push(g===16?"Form 4":g===17?"SPM":"University")}
+        if(evs.length) why.push('<li>'+esc(p.en)+': '+evs.join(" → ")+'</li>');}
+      else if(p.t==="par"){ if(p.age+W.e>=75) why.push('<li>'+esc(p.en)+' '+rangeOf(years,W.s,W.e,p)+'</li>'); }
+      else if(p.age+W.e>=50) why.push('<li>'+esc(p.en)+' '+rangeOf(years,W.s,W.e,p)+'</li>');
+    });
+    html+='<div class="big">Your most crowded years: <b>'+a+'–'+b+'</b></div><div class="bigzh">你家最擠的幾年：'+a+'–'+b+'</div><ul class="why">'+why.join("")+'</ul>';
+    html+='<p class="note">Big events overlap in these years. 這幾年大事重疊在一起。</p>';
+  } else {
+    html+='<div class="big">No heavy overlaps found in the next '+HORIZON+' years</div><div class="bigzh">未來 '+HORIZON+' 年沒有發現大事重疊的年份</div><p class="note">Try adding children and parents to see more. 試試加入孩子和父母的年齡。</p>';
+  }
+  var max=Math.max.apply(null,years.map(function(r){return r.score}))||1;
+  html+='<div class="bars" role="img" aria-label="Crowded score by year 每年擠迫分數">'+years.map(function(r,i){var w=hasWin&&i>=W.s&&i<=W.e;return '<div class="bar'+(w?' w':'')+'" title="'+r.year+': '+r.score+'"><i style="height:'+Math.round(r.score/max*100)+'%"></i></div>'}).join("")+'</div>';
+  html+='<div class="axis">'+years.map(function(r){return '<span>'+String(r.year).slice(2)+'</span>'}).join("")+'</div></section>';
+  // step 3
+  if(hasWin){
+    html+='<section class="card"><span class="step">QUESTIONS 要問自己</span><h2>By then, what must already be in place?<span class="zh">到那時，什麼必須已經準備好？</span></h2><ol class="q">'+
+      questions(P,years,W,y0).map(function(q){return '<li>'+esc(q.en)+'<span class="zh">'+esc(q.zh)+'</span></li>'}).join("")+'</ol></section>';
+  }
+  // step 1 timeline
+  html+='<section class="card"><span class="step">TIMELINE 年表</span><h2>Year by year<span class="zh">逐年一覽</span></h2>';
+  html+='<div class="legend"><span class="a">Most crowded years 最擠的年份</span><span class="b">Adds to the score 加分的年齡</span></div><ol class="tl">';
+  years.forEach(function(r,i){
+    var w=hasWin&&i>=W.s&&i<=W.e;
+    html+='<li class="row'+(w?' w':'')+'"><div class="y">'+r.year+'<small>'+(i===0?'Today 今天':'Score 分數 '+r.score)+'</small></div>';
+    html+='<ul class="ev">'+(r.ev.length?r.ev.map(function(e){return '<li>'+esc(e.en)+'<span class="zh">'+esc(e.zh)+'</span></li>'}).join(""):'<li class="none">'+(i===0?'Where you are now':'—')+'</li>')+'</ul>';
+    html+='<div class="chips">'+r.ages.map(function(x){return '<span class="chip'+(x.h?' h':'')+'">'+esc(x.p.en)+' <small>'+esc(x.p.zh===x.p.en?"":x.p.zh)+'</small><b>'+x.age+'</b></span>'}).join("")+'</div></li>';
+  });
+  html+='</ol></section>';
+  out.innerHTML=html;
+  $("stick").hidden=!hasWin; if(hasWin) $("stickY").textContent=a+"–"+b;
+}
+
+["year","me","sp","dad","mum","sdad","smum"].forEach(function(id){$(id).addEventListener("input",touch)});
+$("addKid").addEventListener("click",function(){addKid("","");touch();var ins=kidsEl.querySelectorAll("input[data-k=age]");ins[ins.length-1].focus();});
+$("clear").addEventListener("click",clearAll);
+$("example").addEventListener("click",loadExample);
+loadExample();
+})();
+</script>
+</body>
+</html>
